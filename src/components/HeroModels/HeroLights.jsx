@@ -12,10 +12,18 @@ const HeroLights = () => {
 
       <spotLight
       position={[1, 4, 1]}
-      intensity={20}
+      intensity={30}
       angle={0.4}
       penumbra={1}
       color={"white"}/>
+
+      <spotLight
+      position={[0.2, 1.3, 1.5]}
+      intensity={50}
+      angle={0.1}
+      penumbra={1}
+      color={"white"}
+      power={200}/>
 
       <primitive
       object={new THREE.RectAreaLight('#1C384D', 8, 6, 2)}

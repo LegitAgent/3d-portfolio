@@ -1,10 +1,13 @@
-import { useGLTF } from '@react-three/drei'
+import { useGLTF, useTexture } from '@react-three/drei'
+import * as THREE from 'three'
 
 export function Room(props) {
-  const { nodes, materials } = useGLTF('/models/optimized-room.glb') // make sure to point to correct folder
+  const matcapTexture = useTexture('/images/textures/mat1.png');
+  const { nodes, materials } = useGLTF('/models/optimized-room.glb'); // make sure to point to correct folder
+  const curtainMaterial = new THREE.MeshPhongMaterial({color : 'red'});
   return (
     <group {...props} dispose={null}>
-      <mesh geometry={nodes._________6_blinn1_0.geometry} material={materials.blinn1} />
+      <mesh geometry={nodes._________6_blinn1_0.geometry} material={curtainMaterial} />
       <mesh geometry={nodes.body1_blinn1_0.geometry} material={materials.blinn1} />
       <mesh geometry={nodes.cabin_blinn1_0.geometry} material={materials.blinn1} />
       <mesh geometry={nodes.chair_body_blinn1_0.geometry} material={materials.blinn1} />
